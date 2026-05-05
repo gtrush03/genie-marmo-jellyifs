@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>JellyIFS — an IFS-informed companion that reads your jellies and names the parts inside them.</title>
+  <meta name="description" content="an IFS-informed companion that reads your jellies and names the parts inside them.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="JellyIFS">
+  <meta property="og:description" content="an IFS-informed companion that reads your jellies and names the parts inside them.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,500;9..144,1,300;9..144,1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #f6f1ea;
+      --bg1: #fcfbf8;
+      --bg2: #ffffff;
+      --ink0: #2a2438;
+      --ink1: #494353;
+      --ink-mute: #868088;
+      --line: #d7d2cf;
+      --line-strong: #b9b4b5;
+      --accent: #c98a7a;
+      --accent-soft: #e4c8bd;
+      --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 18px; display:inline-block; }
+.composed { padding: clamp(80px, 12vw, 130px) 0; position: relative; }
+.composed h2 { font-family: var(--display); font-weight: 500; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -0.02em; margin: 6px 0 20px; font-style: italic; }
+.composed h2 em { font-style: normal; color: var(--accent); }
+.composed h3 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 10px; letter-spacing: -.01em; }
+.composed p { color: var(--ink1); margin-top: 16px; max-width: 60ch; }
+.composed-figure { margin: 56px 0 0; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(42,36,56,.25); }
+.composed-figure img { width: 100%; display: block; }
+.narrow-figure { max-width: 720px; margin-left: auto; margin-right: auto; }
+
+/* hero ctas */
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.btn-primary { background: var(--accent); color: var(--bg2); }
+.btn-primary:hover { transform: translateY(-1px); background: var(--ink0); color: var(--bg0); }
+.btn-ghost { background: transparent; color: var(--ink0); border: 1px solid var(--line-strong); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* narrative-quote drop cap */
+.composed-narrative-quote p::first-letter { font-family: var(--display); font-size: 4em; float: left; line-height: .85; padding: 6px 12px 0 0; color: var(--accent); font-style: italic; font-weight: 500; }
+
+/* three-pillars */
+.composed-three-pillars { background: linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 60%, var(--bg0) 100%); }
+.pillars-grid { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 36px; }
+@media (min-width: 760px) { .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+.pillar { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px; position: relative; transition: transform .25s ease, border-color .25s ease; }
+.pillar:hover { transform: translateY(-2px); border-color: var(--accent-soft); }
+.pillar-num { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--accent); text-transform: uppercase; }
+.pillar h3 { margin-top: 18px; }
+.pillar p { color: var(--ink1); margin-top: 12px; font-size: 15px; line-height: 1.6; }
+.pillar-note { margin-top: 36px; max-width: 60ch; color: var(--ink-mute); font-style: italic; }
+
+/* list-grid */
+.list-grid { margin-top: 36px; max-width: 760px; }
+.list-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .list-row { grid-template-columns: 220px 1fr; gap: 32px; align-items: baseline; } }
+.list-row:last-child { border-bottom: none; }
+.row-label { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.list-row p { margin-top: 0; }
+.list-row em { font-style: italic; color: var(--ink0); }
+
+/* pull-quote */
+.composed-pull-quote { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.composed-pull-quote blockquote { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(26px, 4.2vw, 44px); line-height: 1.25; letter-spacing: -.015em; color: var(--ink0); margin: 18px 0 0; max-width: 28ch; }
+.composed-pull-quote blockquote em { color: var(--accent); font-style: italic; }
+.composed-pull-quote cite { display: block; margin-top: 22px; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); }
+
+/* manifesto */
+.manifesto-list { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 22px; }
+.manifesto-list li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: flex-start; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.manifesto-list li:last-child { border-bottom: none; }
+.manifesto-list .bullet { color: var(--accent); font-size: 18px; line-height: 1.4; }
+.manifesto-list p { margin: 0; color: var(--ink1); }
+
+/* spec-table */
+.composed-spec-table { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.spec-table { margin: 28px 0 0; }
+.spec-row { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 600px) { .spec-row { grid-template-columns: 160px 1fr; gap: 32px; align-items: baseline; } }
+.spec-row:last-child { border-bottom: none; }
+.spec-row dt { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); }
+.spec-row dd { color: var(--ink0); margin: 0; font-feature-settings: "tnum","zero"; }
+.spec-row dd .placeholder { color: var(--ink-mute); font-style: italic; }
+.attribution { margin-top: 28px; color: var(--ink-mute); font-size: 13px; font-style: italic; }
+
+/* cta band */
+.composed-cta-band { text-align: center; padding-top: clamp(100px, 14vw, 160px); padding-bottom: clamp(120px, 16vw, 180px); }
+.composed-cta-band h2 { text-align: center; }
+.composed-cta-band .eyebrow { display: block; }
+.composed-cta-band .cta-lede { margin: 24px auto 32px; color: var(--ink1); max-width: 50ch; }
+.waitlist-form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+.waitlist-form input { flex: 1 1 220px; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg2); color: var(--ink0); font: inherit; font-size: 15px; outline: none; transition: border-color .2s ease; }
+.waitlist-form input:focus { border-color: var(--accent); }
+.waitlist-form .btn { margin-top: 0; }
+.cta-foot { font-size: 12px; color: var(--ink-mute); margin-top: 22px; text-align: center; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+/* dreamy mood — soft paper grain */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' seed='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+  opacity: .035; mix-blend-mode: multiply;
+}
+body > * { position: relative; z-index: 1; }
+
+/* nav refinement — lighter for cream bg */
+nav { mix-blend-mode: normal; background: linear-gradient(to bottom, rgba(246,241,234,.85), rgba(246,241,234,0)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* hero refinement */
+.hero { min-height: 92vh; }
+.hero h1 { font-style: italic; }
+.hero h1 em { font-style: italic; }
+.hero-bg::after { background: linear-gradient(to bottom, rgba(246,241,234,0) 0%, rgba(246,241,234,.55) 60%, var(--bg0) 100%); }
+
+/* footer */
+footer { padding: 56px 0 80px; }
+footer .made { letter-spacing: .14em; }
+footer .links a { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* mobile spacing */
+@media (max-width: 600px) {
+  .composed { padding: 72px 0; }
+  .hero { padding-bottom: 56px; }
+}
+
+/* respect motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">JellyIFS</a>
+  <span class="chapter-tracker">AN IFS-INFORMED COMPANION</span>
+</nav>
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="A single translucent amber-rose jelly resting on cream paper in soft window light"></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>AN IFS-INFORMED COMPANION</span>
+    <h1>who's speaking <em>right now?</em></h1>
+    <p class="lede">you write a jelly. jellyifs reads it through Internal Family Systems and tells you which part of you is holding the pen — manager, firefighter, exile — and how to make room for Self.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-narrative-quote" id="premise">
+  <div class="narrow">
+    <span class="eyebrow">◌ &nbsp; the premise</span>
+    <h2>every jelly is a part <em>trying to help.</em></h2>
+    <p>you write. you wobble. you spill. jellyifs reads it through the lens of internal family systems and gently names the part of you that's holding the pen — the manager keeping things tidy, the firefighter changing the subject, the exile no one was supposed to hear from.</p>
+  </div>
+</section>
+
+<section class="composed composed-three-pillars" id="parts">
+  <div class="wrap">
+    <span class="eyebrow">◌ &nbsp; what it surfaces</span>
+    <h2>three families. <em>one self.</em></h2>
+    <div class="pillars-grid">
+      <article class="pillar">
+        <span class="pillar-num">01</span>
+        <h3>managers</h3>
+        <p>the planners, perfectionists, and inner critics keeping the system safe by staying in control.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num">02</span>
+        <h3>firefighters</h3>
+        <p>the impulse, the distraction, the scroll — parts that rush in when an exile gets too loud.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num">03</span>
+        <h3>exiles</h3>
+        <p>the younger, tender parts carrying the original hurt. jellyifs flags them with care, never with a diagnosis.</p>
+      </article>
+    </div>
+    <p class="pillar-note">Self energy — calm, curious, compassionate — is what the app tries to leave more room for, not replace.</p>
+    <figure class="composed-figure">
+      <img src="assets/section-1.jpg" alt="Three small translucent jellies in soft pale gold, warm coral, and lavender-grey on cream linen.">
+    </figure>
+  </div>
+</section>
+
+<section class="composed composed-list-grid" id="how">
+  <div class="wrap">
+    <span class="eyebrow">◌ &nbsp; how a session reads</span>
+    <h2>from jelly to <em>integration.</em></h2>
+    <div class="list-grid">
+      <article class="list-row">
+        <span class="row-label">01 · capture</span>
+        <p>drop a jelly — a voice note, a paragraph, a half-thought. no formatting required.</p>
+      </article>
+      <article class="list-row">
+        <span class="row-label">02 · distill</span>
+        <p>the app extracts the voices in the entry and tags them by role: manager, firefighter, exile.</p>
+      </article>
+      <article class="list-row">
+        <span class="row-label">03 · characterize</span>
+        <p>each part gets a sketch — what it's protecting, what it's afraid of, how old it sounds.</p>
+      </article>
+      <article class="list-row">
+        <span class="row-label">04 · who's speaking</span>
+        <p>a single line at the top: <em>"this jelly is mostly a manager protecting a 7-year-old exile."</em></p>
+      </article>
+      <article class="list-row">
+        <span class="row-label">05 · integrate</span>
+        <p>a gentle prompt back toward Self — a question, a posture, a breath. never a directive.</p>
+      </article>
+    </div>
+    <figure class="composed-figure narrow-figure">
+      <img src="assets/section-2.jpg" alt="A diagrammatic ink illustration of a jelly drawn with concentric layers and hand-drawn arrows.">
+    </figure>
+  </div>
+</section>
+
+<section class="composed composed-pull-quote" id="method">
+  <div class="narrow">
+    <span class="eyebrow">◌ &nbsp; method</span>
+    <blockquote>informed by Richard Schwartz's <em>internal family systems</em> framework — independent of the IFS Institute, grounded in published IFS literature, never a substitute for clinical care.</blockquote>
+    <cite>— method note</cite>
+  </div>
+</section>
+
+<section class="composed composed-manifesto" id="not">
+  <div class="narrow">
+    <span class="eyebrow">◌ &nbsp; what jellyifs is not</span>
+    <h2>not a therapist. not a diagnosis. <em>not a verdict.</em></h2>
+    <ul class="manifesto-list">
+      <li><span class="bullet">◌</span><p>we don't pathologize parts. every part has a positive intent, even the ones that hurt.</p></li>
+      <li><span class="bullet">◌</span><p>we don't replace clinical care. if a session surfaces something heavy, the app says so and points outward.</p></li>
+      <li><span class="bullet">◌</span><p>we don't keep your jellies hostage. export anything, anytime, in plain text.</p></li>
+    </ul>
+    <figure class="composed-figure">
+      <img src="assets/section-3.jpg" alt="A still life of an open notebook, a porcelain cup of tea, and a small jelly on a saucer in late afternoon light.">
+    </figure>
+  </div>
+</section>
+
+<section class="composed composed-spec-table" id="details">
+  <div class="narrow">
+    <span class="eyebrow">◌ &nbsp; the small print</span>
+    <h2>details.</h2>
+    <dl class="spec-table">
+      <div class="spec-row"><dt>method</dt><dd>Internal Family Systems (R. Schwartz)</dd></div>
+      <div class="spec-row"><dt>platform</dt><dd>iOS &amp; web (planned) <span class="placeholder">— tbd</span></dd></div>
+      <div class="spec-row"><dt>privacy</dt><dd>on-device first, encrypted at rest <span class="placeholder">— spec pending</span></dd></div>
+      <div class="spec-row"><dt>pricing</dt><dd>free during early access <span class="placeholder">— pricing tbd</span></dd></div>
+      <div class="spec-row"><dt>not</dt><dd>a substitute for therapy. a diagnostic tool. a verdict.</dd></div>
+    </dl>
+    <p class="attribution">Method informed by Internal Family Systems (R. Schwartz). Not a substitute for clinical care.</p>
+  </div>
+</section>
+
+<section class="composed composed-cta-band" id="waitlist">
+  <div class="narrow">
+    <span class="eyebrow">◌ &nbsp; early access</span>
+    <h2>meet the parts <em>already writing.</em></h2>
+    <p class="cta-lede">join the waitlist. we'll send one quiet email when jellyifs opens — never more.</p>
+    <form class="waitlist-form" onsubmit="event.preventDefault(); var b=this.querySelector('button'); b.textContent='◌  noted, gently'; b.disabled=true; this.querySelector('input').value=''; return false;">
+      <input type="email" placeholder="your email" required aria-label="your email">
+      <button type="submit" class="btn btn-primary">Join the waitlist</button>
+    </form>
+    <p class="cta-foot">no tracking. no spam. unsubscribe is one click.</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap row">
+    <div class="made">made for @marmo · 2026-05-04 · ◌ jellyifs</div>
+    <div class="links"><a href="#waitlist">waitlist</a><a href="#how">how it works</a><a href="#method">method</a><a href="#not">what it is not</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#cfc8be;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
